@@ -1,0 +1,31 @@
+# Линтер
+run:
+  timeout: 5m
+  tests: true
+
+linters:
+  enable:
+    - govet           # стандартные ошибки компилятора
+    - staticcheck     # статический анализ
+    - errcheck        # проверка ошибок функций
+    - gosimple        # упрощения кода
+    - ineffassign     # неиспользуемые присвоениям
+    - typecheck       # ошибки типов
+    - unused          # неиспользуемые переменные/функции
+    - gocritic        # разные улучшения и предупреждения
+    - gofmt           # проверка форматирования
+    - revive          # проверка стиля
+
+issues:
+  exclude-use-default: false
+  max-same-issues: 5
+  max-issues-per-linter: 50
+  max-issues: 100
+  exclude-rules:
+    - linters:
+        - errcheck
+      text: "context"
+
+output:
+  format: colored-line-number
+  sort-results: true
